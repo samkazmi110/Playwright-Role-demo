@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Playwright getByRole Full Demo</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 24px;
+      line-height: 1.5;
+    }
+
+    section {
+      border: 1px solid #ccc;
+      padding: 16px;
+      margin-bottom: 24px;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px;
+    }
+
+    [role="button"],
+    [role="switch"],
+    [role="checkbox"],
+    [role="radio"],
+    [role="slider"],
+    [role="scrollbar"],
+    [role="treeitem"],
+    [role="menuitem"],
+    [role="menuitemcheckbox"],
+    [role="menuitemradio"],
+    [role="option"],
+    [role="tab"] {
+      padding: 6px 10px;
+      border: 1px solid #888;
+      display: inline-block;
+      margin: 4px;
+      cursor: pointer;
+    }
+
+    [role="dialog"],
+    [role="alertdialog"] {
+      border: 2px solid #333;
+      padding: 12px;
+      margin-top: 8px;
+    }
+
+    [role="tooltip"] {
+      border: 1px dashed #555;
+      padding: 6px;
+      display: inline-block;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- document / banner / navigation / main / contentinfo -->
+  <header>
+    <h1>Playwright getByRole Demo</h1>
+
+    <nav aria-label="Main navigation">
+      <a href="#forms">Forms</a>
+      <a href="#orders">Orders</a>
+      <a href="#widgets">Widgets</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- headings -->
+    <section aria-labelledby="headings-title">
+      <h2 id="headings-title">Headings Section</h2>
+      <h3>Profile Settings</h3>
+      <h4>Security Settings</h4>
+    </section>
+
+    <!-- text content roles -->
+    <section aria-labelledby="text-title">
+      <h2 id="text-title">Text Content Roles</h2>
+
+      <article aria-label="News article">
+        <h3>Automation News</h3>
+        <p>Playwright supports role-based locators.</p>
+      </article>
+
+      <blockquote>
+        Role locators make tests more readable.
+      </blockquote>
+
+      <figure aria-label="Revenue chart">
+        <img src="https://via.placeholder.com/120" alt="Sample chart image" />
+        <figcaption>Revenue chart for 2026</figcaption>
+      </figure>
+
+      <p>
+        <strong>Important text</strong>
+        <em>Emphasized text</em>
+        <code>const x = 1;</code>
+        <time datetime="2026-06-08">June 8, 2026</time>
+      </p>
+
+      <p>
+        <span role="term">Locator</span>
+        <span role="definition">A way to find elements on the page.</span>
+      </p>
+
+      <p>
+        <span role="insertion">Inserted text</span>
+        <span role="deletion">Deleted text</span>
+      </p>
+
+      <p>
+        H<sub>2</sub>O and X<sup>2</sup>
+      </p>
+
+      <p role="note">This is a note for users.</p>
+    </section>
+
+    <!-- buttons and links -->
+    <section aria-labelledby="basic-title">
+      <h2 id="basic-title">Buttons and Links</h2>
+
+      <button>Save</button>
+      <button>Cancel</button>
+      <a href="https://example.com">Visit Example</a>
+
+      <div role="button" tabindex="0" aria-label="Custom Div Button">
+        Custom Button
+      </div>
+    </section>
+
+    <!-- forms -->
+    <section id="forms" aria-labelledby="forms-title">
+      <h2 id="forms-title">Form Roles</h2>
+
+      <form aria-label="Registration form">
+        <label for="email">Email</label>
+        <input id="email" type="email" />
+
+        <br><br>
+
+        <label for="password">Password</label>
+        <input id="password" type="password" />
+
+        <br><br>
+
+        <label for="bio">Bio</label>
+        <textarea id="bio"></textarea>
+
+        <br><br>
+
+        <label for="search-orders">Search Orders</label>
+        <input id="search-orders" type="search" />
+
+        <br><br>
+
+        <label for="country">Country</label>
+        <select id="country">
+          <option>Canada</option>
+          <option>United States</option>
+          <option>Pakistan</option>
+        </select>
+
+        <br><br>
+
+        <label>
+          <input type="checkbox" />
+          I agree to terms
+        </label>
+
+        <br><br>
+
+        <fieldset>
+          <legend>Plan</legend>
+
+          <label>
+            <input type="radio" name="plan" />
+            Basic
+          </label>
+
+          <label>
+            <input type="radio" name="plan" />
+            Premium
+          </label>
+        </fieldset>
+
+        <br>
+
+        <label for="quantity">Quantity</label>
+        <input id="quantity" type="number" min="1" max="10" value="2" />
+
+        <br><br>
+
+        <label for="volume">Volume</label>
+        <input id="volume" type="range" min="0" max="100" value="50" />
+
+        <br><br>
+
+        <button type="submit">Submit Registration</button>
+      </form>
+    </section>
+
+    <!-- table/grid -->
+    <section id="orders" aria-labelledby="orders-title">
+      <h2 id="orders-title">Table and Grid Roles</h2>
+
+      <table aria-label="Orders table">
+        <caption>Customer Orders</caption>
+
+        <thead>
+          <tr>
+            <th>Order Id</th>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>6211761226b416e1210c1b6e</td>
+            <td>Zara Coat</td>
+            <td>$11500</td>
+            <td><button>View</button></td>
+          </tr>
+
+          <tr>
+            <td>6211760526b416e1210c1b44</td>
+            <td>Nike Shoes</td>
+            <td>$250</td>
+            <td><button>View</button></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div role="grid" aria-label="Users grid">
+        <div role="row">
+          <div role="columnheader">Name</div>
+          <div role="columnheader">Status</div>
+        </div>
+
+        <div role="row">
+          <div role="gridcell">Ali</div>
+          <div role="gridcell">Active</div>
+        </div>
+
+        <div role="row">
+          <div role="gridcell">Maryam</div>
+          <div role="gridcell">Inactive</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- lists -->
+    <section aria-labelledby="lists-title">
+      <h2 id="lists-title">List Roles</h2>
+
+      <ul aria-label="Countries list">
+        <li>Canada</li>
+        <li>United States</li>
+        <li>Pakistan</li>
+      </ul>
+
+      <ol aria-label="Checkout steps">
+        <li>Login</li>
+        <li>Add item to cart</li>
+        <li>Checkout</li>
+      </ol>
+
+      <div role="list" aria-label="Custom task list">
+        <div role="listitem">Create test</div>
+        <div role="listitem">Run test</div>
+        <div role="listitem">Report defect</div>
+      </div>
+    </section>
+
+    <!-- alerts/status/live -->
+    <section aria-labelledby="live-title">
+      <h2 id="live-title">Alerts and Live Region Roles</h2>
+
+      <div role="alert">
+        Error: Payment failed.
+      </div>
+
+      <div role="status">
+        Saved successfully.
+      </div>
+
+      <div role="log" aria-label="System log">
+        User logged in.
+      </div>
+
+      <div role="timer" aria-label="Countdown timer">
+        10 seconds remaining
+      </div>
+
+      <div role="marquee" aria-label="Stock ticker">
+        TSLA 250.00
+      </div>
+
+      <progress aria-label="Upload progress" value="70" max="100"></progress>
+
+      <meter aria-label="Storage used" value="0.7">70%</meter>
+    </section>
+
+    <!-- dialogs -->
+    <section aria-labelledby="dialogs-title">
+      <h2 id="dialogs-title">Dialog Roles</h2>
+
+      <div role="dialog" aria-label="Payment confirmation">
+        <p>Payment successful.</p>
+        <button>Close Dialog</button>
+      </div>
+
+      <div role="alertdialog" aria-label="Delete confirmation">
+        <p>Are you sure you want to delete this order?</p>
+        <button>Confirm Delete</button>
+        <button>Cancel Delete</button>
+      </div>
+    </section>
+
+    <!-- menu -->
+    <section aria-labelledby="menu-title">
+      <h2 id="menu-title">Menu Roles</h2>
+
+      <div role="menubar" aria-label="Application menu">
+        <div role="menuitem">File</div>
+        <div role="menuitem">Edit</div>
+        <div role="menuitem">View</div>
+      </div>
+
+      <ul role="menu" aria-label="User menu">
+        <li role="menuitem">Profile</li>
+        <li role="menuitemcheckbox" aria-checked="true">Enable notifications</li>
+        <li role="menuitemradio" aria-checked="false">Compact mode</li>
+      </ul>
+    </section>
+
+    <!-- tabs -->
+    <section aria-labelledby="tabs-title">
+      <h2 id="tabs-title">Tab Roles</h2>
+
+      <div role="tablist" aria-label="Account tabs">
+        <button role="tab" aria-selected="true" aria-controls="profile-panel">Profile</button>
+        <button role="tab" aria-selected="false" aria-controls="orders-panel">Orders</button>
+        <button role="tab" aria-selected="false" aria-controls="security-panel">Security</button>
+      </div>
+
+      <div role="tabpanel" id="profile-panel" aria-label="Profile panel">
+        Profile content
+      </div>
+    </section>
+
+    <!-- listbox/options -->
+    <section aria-labelledby="listbox-title">
+      <h2 id="listbox-title">Listbox and Option Roles</h2>
+
+      <div role="listbox" aria-label="City selector">
+        <div role="option" aria-selected="true">Toronto</div>
+        <div role="option" aria-selected="false">Ajax</div>
+        <div role="option" aria-selected="false">Pickering</div>
+      </div>
+    </section>
+
+    <!-- tree/treegrid -->
+    <section aria-labelledby="tree-title">
+      <h2 id="tree-title">Tree Roles</h2>
+
+      <div role="tree" aria-label="File tree">
+        <div role="treeitem" aria-expanded="true">src</div>
+        <div role="treeitem">tests</div>
+        <div role="treeitem">package.json</div>
+      </div>
+
+      <div role="treegrid" aria-label="Project tree grid">
+        <div role="row">
+          <div role="gridcell">Project A</div>
+          <div role="gridcell">Open</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- custom widgets -->
+    <section id="widgets" aria-labelledby="widgets-title">
+      <h2 id="widgets-title">Custom Widget Roles</h2>
+
+      <div role="checkbox" aria-checked="false" tabindex="0">
+        Custom Checkbox
+      </div>
+
+      <div role="radio" aria-checked="false" tabindex="0">
+        Custom Radio
+      </div>
+
+      <div role="radiogroup" aria-label="Custom plan group">
+        <div role="radio" aria-checked="true" tabindex="0">Starter</div>
+        <div role="radio" aria-checked="false" tabindex="0">Enterprise</div>
+      </div>
+
+      <div role="switch" aria-checked="true" tabindex="0">
+        Dark Mode
+      </div>
+
+      <div role="slider"
+           aria-label="Brightness"
+           aria-valuemin="0"
+           aria-valuemax="100"
+           aria-valuenow="50"
+           tabindex="0">
+        Brightness
+      </div>
+
+      <div role="scrollbar"
+           aria-label="Custom Scrollbar"
+           aria-valuemin="0"
+           aria-valuemax="100"
+           aria-valuenow="20"
+           tabindex="0">
+        Custom Scrollbar
+      </div>
+
+      <div role="separator" aria-label="Vertical separator"></div>
+
+      <div role="toolbar" aria-label="Text editor toolbar">
+        <button>Bold</button>
+        <button>Italic</button>
+      </div>
+
+      <div role="tooltip" id="save-tooltip">
+        Click to save your changes.
+      </div>
+    </section>
+
+    <!-- landmarks -->
+    <aside aria-label="Related links">
+      <h2>Related Links</h2>
+      <a href="#help">Help</a>
+    </aside>
+
+    <section aria-label="Search area">
+      <h2>Search Landmark</h2>
+      <search>
+        <label for="global-search">Global Search</label>
+        <input id="global-search" type="search" />
+      </search>
+    </section>
+
+    <section aria-label="Complementary custom section">
+      <div role="complementary" aria-label="Extra information">
+        Extra information block
+      </div>
+    </section>
+
+    <section aria-label="Application section">
+      <div role="application" aria-label="Drawing application">
+        Drawing canvas area
+      </div>
+    </section>
+
+    <section aria-label="Math section">
+      <div role="math" aria-label="Equation">
+        x + y = z
+      </div>
+    </section>
+
+    <section aria-label="Generic and presentation examples">
+      <div role="generic" aria-label="Generic container">
+        Generic container
+      </div>
+
+      <div role="none">
+        Presentation-only container
+      </div>
+
+      <div role="presentation">
+        Another presentation-only container
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Footer content</p>
+  </footer>
+
+</body>
+</html>
